@@ -1,6 +1,6 @@
-# Terminal Relay - iOS App
+# Claude Socket
 
-A native iOS app that provides remote terminal access to your Mac through a WebSocket relay server. Perfect for controlling your Mac's terminal from your iPhone.
+A native iOS app that provides remote terminal access to your Mac through a WebSocket relay server. Perfect for controlling your Mac's terminal and Claude Code sessions from your iPhone.
 
 ## Features
 
