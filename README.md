@@ -30,7 +30,8 @@ A native iOS app that provides remote terminal access to your Mac through a WebS
 
 - iOS 15.0 or later
 - Mac running the relay server (see server setup below)
-- Both devices on the same network (or VPN/tunnel for remote access)
+- **Local Access**: Both devices on the same WiFi network
+- **Remote Access**: Tailscale VPN (free, see Remote Access section below)
 
 ## Installation
 
@@ -116,6 +117,59 @@ The app works great with tmux:
 - **New window**: Menu → "New Terminal Window" (Ctrl+B C)
 - **Switch windows**: Menu → "Next/Previous Terminal" (Ctrl+B N/P)
 - **Attach to session**: Quick Commands → Tmux Sessions → "tmux attach"
+
+## Remote Access (From Anywhere)
+
+Want to control your Mac from anywhere in the world? Use Tailscale!
+
+### What is Tailscale?
+
+Tailscale creates a secure VPN between your devices with:
+- ✅ **Free forever** (personal use)
+- ✅ **No port forwarding** needed
+- ✅ **Military-grade encryption** (WireGuard)
+- ✅ **Works through firewalls**
+- ✅ **10 minute setup**
+
+### Quick Setup
+
+**On Mac:**
+```bash
+# Install Tailscale
+brew install tailscale
+sudo tailscale up
+
+# Get your Mac's permanent IP
+tailscale ip -4
+# Example: 100.101.102.103
+```
+
+**On iPhone:**
+1. Install "Tailscale" from App Store
+2. Sign in with **same account** as Mac
+3. Enable VPN toggle
+4. In Claude Socket app, use Mac's Tailscale IP: `100.101.102.103:3030`
+
+**Done!** Now you can:
+- Control your Mac from anywhere
+- Use cellular data or any WiFi
+- No configuration needed
+- It just works! 🌍
+
+### How It Works
+
+- **Local WiFi**: Direct connection (fast, no Tailscale needed)
+- **Remote (coffee shop, travel, etc.)**: Secure tunnel via Tailscale
+- **Security**: End-to-end encrypted, only YOUR devices can connect
+- **Cost**: $0/month (Tailscale free tier)
+
+### Use Cases
+
+- 🏖️ Work from anywhere while Mac stays home
+- ☕ Control builds/tests from coffee shop
+- ✈️ Access your development environment while traveling
+- 🏢 Connect to home Mac from work (if allowed)
+- 🎯 Run long-running tasks remotely
 
 ## Architecture
 
