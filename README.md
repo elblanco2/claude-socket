@@ -34,19 +34,36 @@ A native iOS app that provides remote terminal access to your Mac through a WebS
 
 ## Installation
 
-1. Open `TerminalRelay.xcodeproj` in Xcode
-2. Select your iPhone as the target device
-3. Build and run (⌘R)
+### iOS App
 
-## Server Setup
+1. Clone this repository (no password needed - it's public!):
+   ```bash
+   git clone https://github.com/elblanco2/claude-socket.git
+   cd claude-socket
+   ```
 
-The iOS app connects to a WebSocket relay server running on your Mac. See the main project documentation for server setup instructions.
+2. Open `TerminalRelay/TerminalRelay.xcodeproj` in Xcode
+3. Select your iPhone as the target device
+4. Build and run (⌘R)
 
-**Quick start:**
+### Server Setup
+
+The iOS app connects to a WebSocket relay server running on your Mac.
+
+**Installation:**
 ```bash
-cd /path/to/groundcontroltomajortom
+# Clone the relay server (separate repo - coming soon)
+# Or use the server from the main groundcontroltomajortom project
+
+cd mac-relay-server
+npm install
 node src/index.js --session claudecode --token yourtoken
 ```
+
+**Server Requirements:**
+- Node.js 14.0 or later
+- No admin/sudo needed - runs in user space
+- Uses port 3030 by default
 
 The server will start on port 3030 by default.
 
